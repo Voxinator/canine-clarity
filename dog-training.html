@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canine Clarity — Balanced Dog Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --bg-alt: #F0EDE8;
+    --ink: #1C1917;
+    --ink-muted: #57534E;
+    --accent: #92400E;
+    --accent-light: #B45309;
+    --accent-warm: #D97706;
+    --card: #FFFFFF;
+    --border: #E7E5E4;
+    --success: #166534;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Typography */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Nav */
+  nav {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+  }
+  .nav-links a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: left;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--ink-muted);
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+  .cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--accent-light); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--ink-muted); }
+
+  .hero-visual {
+    aspect-ratio: 4/5;
+    background: var(--bg-alt);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: '🐕';
+    font-size: 6rem;
+    opacity: 0.15;
+  }
+
+  /* Principles */
+  .principles {
+    padding: 80px 0;
+    background: var(--bg-alt);
+  }
+  .principles h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .principles-intro {
+    text-align: center;
+    color: var(--ink-muted);
+    max-width: 560px;
+    margin: 0 auto 48px;
+  }
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .principle-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .principle-number {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .principle-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+  .principle-card p {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  /* Pricing */
+  .pricing {
+    padding: 100px 0;
+  }
+  .pricing h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .pricing-intro {
+    text-align: center;
+    color: var(--ink-muted);
+    max-width: 500px;
+    margin: 0 auto 48px;
+  }
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .tier {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 28px;
+    position: relative;
+  }
+  .tier.featured {
+    border-color: var(--accent);
+    box-shadow: 0 8px 32px rgba(146, 64, 14, 0.1);
+  }
+  .tier-badge {
+    position: absolute;
+    top: -12px;
+    left: 28px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tier h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .tier-price {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    margin-bottom: 4px;
+  }
+  .tier-period {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+  }
+  .tier-features {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+  .tier-features li {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tier-features li::before {
+    content: '✓';
+    color: var(--success);
+    font-weight: 600;
+  }
+  .tier .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* About */
+  .about {
+    padding: 80px 0;
+    background: var(--bg-alt);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .about-visual {
+    aspect-ratio: 1;
+    background: var(--card);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    opacity: 0.2;
+  }
+  .about h2 {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+  .about p {
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+    max-width: 520px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-visual { display: none; }
+    .nav-links { display: none; }
+    .hero { padding: 60px 0 40px; }
+    .hero h1 { font-size: 2rem; }
+    .tiers { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <span class="logo">Canine Clarity</span>
+    <div class="nav-links">
+      <a href="#principles">Philosophy</a>
+      <a href="#pricing">Support</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Real training for<br><em>real dogs.</em></h1>
+      <p class="hero-sub">Balanced, science-backed methods that honor both the reward and the correction. No dogma — just what works.</p>
+      <div class="cta-group">
+        <a href="#pricing" class="btn btn-primary">Become a supporter</a>
+        <a href="#principles" class="btn btn-secondary">Read the philosophy</a>
+      </div>
+    </div>
+    <div class="hero-visual"></div>
+  </div>
+</section>
+
+<section class="principles" id="principles">
+  <div class="container">
+    <h2>The Philosophy</h2>
+    <p class="principles-intro">Four principles that guide every session, every correction, every reward.</p>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="principle-number">01</div>
+        <h3>Communication over compliance</h3>
+        <p>Dogs need to understand what you want, not just obey because they have to. Clear signals, consistent feedback.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-number">02</div>
+        <h3>Both ends of the spectrum matter</h3>
+        <p>Rewards build behavior. Corrections refine it. Using only one is like driving with one headlight on.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-number">03</div>
+        <h3>Timing is everything</h3>
+        <p>A reward or correction two seconds late means nothing. Precision beats intensity every time.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-number">04</div>
+        <h3>The relationship is the reward</h3>
+        <p>A dog who trusts you will work harder than one who fears you. Every session strengthens or weakens that bond.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <h2>Help keep this going</h2>
+    <p class="pricing-intro">Monthly support funds training gear, class fees, and the content you're reading right now.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Friend of the Pack</h3>
+        <div class="tier-price">$5</div>
+        <div class="tier-period">per month</div>
+        <ul class="tier-features">
+          <li>Name in the supporter list</li>
+          <li>Monthly training tips email</li>
+          <li>Vote on future topics</li>
+        </ul>
+        <a href="#" class="btn btn-secondary">Join</a>
+      </div>
+      <div class="tier featured">
+        <span class="tier-badge">Most popular</span>
+        <h3>Training Partner</h3>
+        <div class="tier-price">$15</div>
+        <div class="tier-period">per month</div>
+        <ul class="tier-features">
+          <li>Everything in Friend</li>
+          <li>Full video library access</li>
+          <li>Early access to new courses</li>
+          <li>Behind-the-scenes updates</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Join</a>
+      </div>
+      <div class="tier">
+        <h3>Pack Leader</h3>
+        <div class="tier-price">$40</div>
+        <div class="tier-period">per month</div>
+        <ul class="tier-features">
+          <li>Everything in Partner</li>
+          <li>Monthly 1-on-1 video call</li>
+          <li>Custom training plan</li>
+          <li>Direct message support</li>
+        </ul>
+        <a href="#" class="btn btn-secondary">Join</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-visual">📷</div>
+    <div>
+      <h2>Why this exists</h2>
+      <p>Dog training is full of camps. Pure positive. Pure balanced. Every YouTube channel screaming about which one is "right."</p>
+      <p>This site is the opposite: a working log of what actually holds up when you're in the field, with a dog, on a bad day.</p>
+      <p>Support helps keep the gear, the classes, and the content going — so the lessons keep coming.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Canine Clarity · Balanced training, real results · &copy; 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
