@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes — Menu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: transparent;
+    color: var(--foreground, #e8e8e8);
+    font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+    padding: 0;
+  }
+  .header {
+    padding: 2rem 0 1.25rem;
+    border-bottom: 1px solid var(--border, #333);
+    margin-bottom: 1.5rem;
+  }
+  .header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .header p {
+    color: var(--muted-foreground, #888);
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--card, #1e1e1e);
+    border: 1px solid var(--border, #333);
+    border-radius: 10px;
+    padding: 1.1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .card:hover {
+    border-color: var(--accent, #6366f1);
+    background: color-mix(in srgb, var(--accent, #6366f1) 8%, var(--card, #1e1e1e));
+  }
+  .card .icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .card p {
+    font-size: 0.8rem;
+    color: var(--muted-foreground, #888);
+    line-height: 1.4;
+  }
+  .card .tag {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent, #6366f1) 20%, transparent);
+    color: var(--accent, #6366f1);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>What can I make?</h1>
+  <p>Pick something — or tell me what you actually need and I'll figure it out.</p>
+</div>
+<div class="grid">
+  <div class="card" data-hermes-send="Build me a personal dashboard — today's date, weather, a quote, and a quick-notes field">
+    <div class="icon">📋</div>
+    <h3>Personal Dashboard</h3>
+    <p>A single-page HTML dashboard: date, weather, reminders, a scratch pad. Opens in your browser, lives on your desktop.</p>
+    <span class="tag">web app</span>
+  </div>
+  <div class="card" data-hermes-send="Generate a bar chart or data visualization from something I care about — e.g. my Ram's MPG, or anything else">
+    <div class="icon">📊</div>
+    <h3>Data Visualization</h3>
+    <p>Charts, graphs, diagrams — give me any dataset (or let me pull one) and I'll render it as a live HTML/SVG chart.</p>
+    <span class="tag">interactive</span>
+  </div>
+  <div class="card" data-hermes-send="Write a short story or scene — anything from your backlog of absurd hypotheticals">
+    <div class="icon">✍️</div>
+    <h3>Story / Writing</h3>
+    <p>Short fiction, a script, a monologue, a Reddit post — give me a prompt or a vibe and I'll draft something you didn't ask for.</p>
+    <span class="tag">creative</span>
+  </div>
+  <div class="card" data-hermes-send="Build a small browser game — think idle clicker, puzzle, or something weird">
+    <div class="icon">🎮</div>
+    <h3>Browser Game</h3>
+    <p>A self-contained HTML game: clicker, puzzle, word game, roguelike — something you can open and play right now.</p>
+    <span class="tag">playable</span>
+  </div>
+  <div class="card" data-hermes-send="Make me a PDF — a one-pager, a cheat sheet, a reference doc">
+    <div class="icon">📄</div>
+    <h3>PDF Document</h3>
+    <p>Cheat sheets, reference docs, one-pagers — anything you'd want to print or share as a clean PDF.</p>
+    <span class="tag">document</span>
+  </div>
+  <div class="card" data-hermes-send="Generate an image or diagram — architecture, flowchart, ASCII art, pixel art">
+    <div class="icon">🎨</div>
+    <h3>Image / Diagram</h3>
+    <p>Architecture diagrams, flowcharts, pixel art, SVG illustrations, ASCII art — visual stuff on demand.</p>
+    <span class="tag">visual</span>
+  </div>
+  <div class="card" data-hermes-send="Automate something — a script, a cron job, a terminal command that saves me time">
+    <div class="icon">⚙️</div>
+    <h3>Automation / Script</h3>
+    <p>Python script, shell alias, cron job — anything that runs while you're not thinking about it.</p>
+    <span class="tag">hands-off</span>
+  </div>
+  <div class="card" data-hermes-send="Search the web for something I've been curious about and give me a summary">
+    <div class="icon">🔍</div>
+    <h3>Research / Summary</h3>
+    <p>Web search, synthesis, comparison — give me a question and I'll come back with something useful, not just links.</p>
+    <span class="tag">research</span>
+  </div>
+</div>
+</body>
+</html>
