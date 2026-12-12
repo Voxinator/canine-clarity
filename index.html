@@ -42,9 +42,10 @@
     <p class="eyebrow">Balanced dog training</p>
     <p class="hero-sub">Balanced, science-backed methods that honor both the reward and the correction. No dogma. Just what works.</p>
     <div class="cta-row">
-      <a class="btn" href="#membership">Become a supporter</a>
+      <a class="btn btn-rope" href="#membership" id="heroCta">Become a supporter</a>
       <a class="link-arrow" href="#philosophy">Read the philosophy</a>
     </div>
+    <p class="cta-note">Membership from $5 a month.</p>
   </div>
   <p class="hero-hint" aria-hidden="true">The line is live. Pick it up.</p>
   <h1 class="hero-title">
@@ -110,6 +111,7 @@
     <div class="score">
       <p class="score-num" id="scoreNum" aria-live="polite"><span class="ghost">000</span><small>ms</small></p>
       <p class="score-verdict" id="scoreVerdict">Watch the line, not the clock.</p>
+      <p class="score-next" id="scoreNext" hidden>Members get new training tips every month. <a href="#membership">See membership</a></p>
     </div>
     <dl class="score-stats">
       <div><dt>Best</dt><dd id="scoreBest">&ndash;</dd></div>
@@ -122,10 +124,12 @@
 <section class="mem" id="membership">
   <header class="sec-head">
     <p class="label"><span>04</span> Membership</p>
-    <h2>Help keep this going.</h2>
-    <p class="sec-sub">Monthly support funds training gear, class fees and the content you're reading right now.</p>
+    <h2>Pick your place in the pack.</h2>
+    <p class="sec-sub">Monthly support funds training gear, class fees and the content you're reading right now. In return you get the tips, the video library and, at the top tier, a monthly call about your own dog.</p>
   </header>
   <div class="stage stage-loops" data-stage="loops" aria-hidden="true"></div>
+  <!-- To take payments: replace href="#join" on each Join link below with that tier's payment link
+       (for example a Stripe Payment Link). While it says #join, the link opens the "not open yet" dialog. -->
   <div class="tiers">
     <article class="tier">
       <header>
@@ -137,7 +141,7 @@
         <li>Monthly training tips email</li>
         <li>Vote on future topics</li>
       </ul>
-      <button class="btn btn-ghost" type="button" data-join="Friend of the Pack" data-price="5">Join</button>
+      <a class="btn btn-ghost" href="#join" data-join="Friend of the Pack" data-price="5">Join for $5 a month</a>
     </article>
     <article class="tier tier-featured">
       <header>
@@ -151,7 +155,8 @@
         <li>Early access to new courses</li>
         <li>Behind-the-scenes updates</li>
       </ul>
-      <button class="btn btn-light" type="button" data-join="Training Partner" data-price="15">Join</button>
+      <p class="tier-note">That is 50 cents a day.</p>
+      <a class="btn btn-rope" href="#join" data-join="Training Partner" data-price="15">Join for $15 a month</a>
     </article>
     <article class="tier">
       <header>
@@ -164,7 +169,7 @@
         <li>Custom training plan</li>
         <li>Direct message support</li>
       </ul>
-      <button class="btn btn-ghost" type="button" data-join="Pack Leader" data-price="40">Join</button>
+      <a class="btn btn-ghost" href="#join" data-join="Pack Leader" data-price="40">Join for $40 a month</a>
     </article>
   </div>
 </section>
@@ -174,7 +179,10 @@
 <footer class="closing" id="closing">
   <p class="closing-title"><span class="c1">Keep the lessons</span> <span class="c2"><em>coming.</em></span></p>
   <div class="closing-row">
-    <a class="btn btn-light" href="#membership">Become a supporter</a>
+    <div class="closing-cta">
+      <a class="btn btn-rope" href="#membership">Become a supporter</a>
+      <p class="cta-note">Three ways to join, from $5 a month.</p>
+    </div>
     <div class="stage stage-handle" data-stage="handle" aria-hidden="true"></div>
   </div>
   <div class="foot">
@@ -189,6 +197,11 @@
     <p>&copy; 2026</p>
   </div>
 </footer>
+
+<aside class="dock" id="dock" aria-label="Membership">
+  <p class="dock-text"><strong>Canine Clarity</strong><span class="dock-long">Membership from $5 a month</span><span class="dock-short">From $5 a month</span></p>
+  <a class="btn btn-small btn-rope" href="#membership">Become a supporter</a>
+</aside>
 
 <dialog class="join" id="joinDialog" aria-labelledby="joinTitle">
   <form method="dialog">

@@ -24,11 +24,23 @@ $$('[data-r]').forEach((el) => io.observe(el));
 
 // ---------- join dialog ----------
 const dialog = $('#joinDialog');
-$$('[data-join]').forEach((b) => b.addEventListener('click', () => {
+$$('[data-join]').forEach((b) => b.addEventListener('click', (e) => {
+  if (b.getAttribute('href') !== '#join') return; // a real payment link: let it through
+  e.preventDefault();
   $('#joinBody').textContent = `${b.dataset.join}, $${b.dataset.price} a month, isn't taking payments yet. Check back soon.`;
   dialog.showModal();
 }));
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+// ---------- subscribe dock ----------
+{
+  const dock = $('#dock'), seen = new Map();
+  const update = () => dock.classList.toggle('on', seen.get('heroCta') === false && !seen.get('membership') && !seen.get('closing'));
+  const note = (es) => { for (const e of es) seen.set(e.target.id, e.isIntersecting); update(); };
+  new IntersectionObserver(note).observe($('#heroCta'));
+  const io = new IntersectionObserver(note, { rootMargin: '0px 0px -12% 0px' });
+  ['membership', 'closing'].forEach((id) => io.observe($('#' + id)));
+}
 
 // ---------- the line ----------
 let engine = null;
@@ -64,7 +76,7 @@ let layout = null;
 function buildPath() {
   const W = root.clientWidth;
   const desktop = W >= 900;
-  const R = desktop ? clamp(W * 0.0058, 8.6, 12) : 6.4;
+  const R = desktop ? clamp(W * 0.0058, 8.6, 12) : clamp(W * 0.0105, 6.4, 8.4);
   const sp = R;
   const sc = R / 9;
   const pad = clamp(W * 0.04, 20, 76);
@@ -274,6 +286,7 @@ function mark() {
   const abs = Math.abs(ms);
   scoreNum.firstChild.textContent = (ms > 0 ? '+' : ms < 0 ? '−' : '') + abs;
   scoreNum.firstChild.classList.remove('ghost');
+  $('#scoreNext').hidden = false;
   scoreNum.classList.toggle('good', abs <= 40);
   verdict.textContent =
     abs <= 40 ? 'That is the moment. Do it again.' :
