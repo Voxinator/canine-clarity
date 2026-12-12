@@ -110,7 +110,7 @@ void main() {
   vec3 amb = mix(vec3(0.24, 0.19, 0.17), vec3(0.46, 0.48, 0.52), n.z * 0.5 + 0.5) * ao;
   float contact = smoothstep(-0.1, 0.9, vZ / uRadius);
   vec3 alb = uColor * (0.84 + 0.14 * yarn + 0.22 * (fib - 0.5) + 0.16 * (fine - 0.5));
-  alb = mix(alb, alb * vec3(0.72, 0.6, 0.55), 1.0 - groove);
+  alb = mix(alb, alb * vec3(0.58, 0.66, 0.6), 1.0 - groove);
   vec3 col = alb * (key + amb) * mix(0.55, 1.0, contact);
   float rim = pow(1.0 - clamp(n.z, 0.0, 1.0), 3.0);
   col += rim * vec3(1.0, 0.62, 0.42) * 0.07 * ao * wrap;
@@ -211,7 +211,7 @@ export class LineEngine {
     // rope
     const ropeUniforms = {
       uCenters: { value: null }, uRings: { value: 0 }, uRadius: { value: 9 }, uTwist: { value: 0.1 },
-      uLight: { value: LIGHT }, uShadow: { value: 0 }, uColor: { value: new THREE.Color(0.72, 0.105, 0.02) }, uDim: { value: 1 },
+      uLight: { value: LIGHT }, uShadow: { value: 0 }, uColor: { value: new THREE.Color(0.03, 0.335, 0.085) }, uDim: { value: 1 },
     };
     this.ropeMat = new THREE.ShaderMaterial({ uniforms: ropeUniforms, vertexShader: ROPE_VERT, fragmentShader: ROPE_FRAG, side: THREE.DoubleSide });
     this.ropeShadowMat = new THREE.ShaderMaterial({
@@ -258,7 +258,7 @@ export class LineEngine {
     this.composeMat = new THREE.ShaderMaterial({
       uniforms: {
         uTight: { value: null }, uWide: { value: null },
-        uColor: { value: new THREE.Color(0.105, 0.05, 0.02) }, uA: { value: 0.56 }, uB: { value: 0.3 },
+        uColor: { value: new THREE.Color(0.06, 0.06, 0.03) }, uA: { value: 0.56 }, uB: { value: 0.3 },
       },
       vertexShader: QUAD_VERT, fragmentShader: COMPOSE_FRAG, depthTest: false, depthWrite: false,
       transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
@@ -291,8 +291,8 @@ export class LineEngine {
 
   // ---------- brass hardware ----------
   buildHardware(tagTexture) {
-    const brass = new THREE.MeshStandardMaterial({ color: 0xdab35e, metalness: 1, roughness: 0.23, envMapIntensity: 1.2 });
-    const brassSoft = new THREE.MeshStandardMaterial({ color: 0xdab35e, metalness: 1, roughness: 0.33, envMapIntensity: 1.15 });
+    const brass = new THREE.MeshStandardMaterial({ color: 0xe6b649, metalness: 1, roughness: 0.23, envMapIntensity: 1.2 });
+    const brassSoft = new THREE.MeshStandardMaterial({ color: 0xe6b649, metalness: 1, roughness: 0.33, envMapIntensity: 1.15 });
     const dark = new THREE.MeshStandardMaterial({ color: 0x4a3a1c, metalness: 0.7, roughness: 0.55, envMapIntensity: 0.6 });
     const leather = new THREE.MeshStandardMaterial({ color: 0x8f5c30, metalness: 0, roughness: 0.6, envMapIntensity: 0.55 });
     const g = new THREE.Group();
