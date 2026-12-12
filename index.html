@@ -2,457 +2,203 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Canine Clarity — Balanced Dog Training</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Canine Clarity: balanced dog training</title>
+<meta name="description" content="Balanced, science-backed dog training that honors both the reward and the correction. A working log of what holds up in the field, kept going by monthly supporters.">
+<meta name="theme-color" content="#F3EEE4">
+<meta property="og:title" content="Canine Clarity: balanced dog training">
+<meta property="og:description" content="Real training for real dogs. No dogma. Just what works.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://canine-clarity.vercel.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__cc)document.documentElement.classList.remove("js")},3500)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #FAF8F5;
-    --bg-alt: #F0EDE8;
-    --ink: #1C1917;
-    --ink-muted: #57534E;
-    --accent: #92400E;
-    --accent-light: #B45309;
-    --accent-warm: #D97706;
-    --card: #FFFFFF;
-    --border: #E7E5E4;
-    --success: #166534;
-    --font-display: 'DM Serif Display', Georgia, serif;
-    --font-body: 'Inter', system-ui, sans-serif;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* Typography */
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-  }
-
-  /* Layout */
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* Nav */
-  nav {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  nav .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .logo {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    color: var(--ink);
-  }
-  .nav-links {
-    display: flex;
-    gap: 32px;
-  }
-  .nav-links a {
-    color: var(--ink-muted);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: color 0.15s;
-  }
-  .nav-links a:hover { color: var(--ink); }
-
-  /* Hero */
-  .hero {
-    padding: 100px 0 80px;
-    text-align: left;
-    overflow: hidden;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 60px;
-    align-items: center;
-  }
-  .hero h1 {
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-    line-height: 1.1;
-    margin-bottom: 20px;
-    color: var(--ink);
-  }
-  .hero h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-  .hero-sub {
-    font-size: 1.15rem;
-    color: var(--ink-muted);
-    max-width: 480px;
-    margin-bottom: 32px;
-  }
-  .cta-group {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 28px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    text-decoration: none;
-    transition: all 0.15s;
-    cursor: pointer;
-    border: none;
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: white;
-  }
-  .btn-primary:hover { background: var(--accent-light); }
-  .btn-secondary {
-    background: transparent;
-    color: var(--ink);
-    border: 1.5px solid var(--border);
-  }
-  .btn-secondary:hover { border-color: var(--ink-muted); }
-
-  .hero-visual {
-    aspect-ratio: 4/5;
-    background: var(--bg-alt);
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-visual::before {
-    content: '🐕';
-    font-size: 6rem;
-    opacity: 0.15;
-  }
-
-  /* Principles */
-  .principles {
-    padding: 80px 0;
-    background: var(--bg-alt);
-  }
-  .principles h2 {
-    font-size: 2rem;
-    margin-bottom: 12px;
-    text-align: center;
-  }
-  .principles-intro {
-    text-align: center;
-    color: var(--ink-muted);
-    max-width: 560px;
-    margin: 0 auto 48px;
-  }
-  .principles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
-  }
-  .principle-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-  }
-  .principle-number {
-    font-family: var(--font-display);
-    font-size: 2.5rem;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 12px;
-  }
-  .principle-card h3 {
-    font-size: 1.15rem;
-    margin-bottom: 8px;
-    font-family: var(--font-body);
-    font-weight: 600;
-  }
-  .principle-card p {
-    font-size: 0.92rem;
-    color: var(--ink-muted);
-  }
-
-  /* Pricing */
-  .pricing {
-    padding: 100px 0;
-  }
-  .pricing h2 {
-    font-size: 2rem;
-    text-align: center;
-    margin-bottom: 12px;
-  }
-  .pricing-intro {
-    text-align: center;
-    color: var(--ink-muted);
-    max-width: 500px;
-    margin: 0 auto 48px;
-  }
-  .tiers {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .tier {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 36px 28px;
-    position: relative;
-  }
-  .tier.featured {
-    border-color: var(--accent);
-    box-shadow: 0 8px 32px rgba(146, 64, 14, 0.1);
-  }
-  .tier-badge {
-    position: absolute;
-    top: -12px;
-    left: 28px;
-    background: var(--accent);
-    color: white;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 20px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .tier h3 {
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 1.1rem;
-    margin-bottom: 8px;
-  }
-  .tier-price {
-    font-family: var(--font-display);
-    font-size: 2.5rem;
-    margin-bottom: 4px;
-  }
-  .tier-period {
-    font-size: 0.85rem;
-    color: var(--ink-muted);
-    margin-bottom: 24px;
-  }
-  .tier-features {
-    list-style: none;
-    margin-bottom: 28px;
-  }
-  .tier-features li {
-    font-size: 0.9rem;
-    color: var(--ink-muted);
-    padding: 8px 0;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .tier-features li::before {
-    content: '✓';
-    color: var(--success);
-    font-weight: 600;
-  }
-  .tier .btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* About */
-  .about {
-    padding: 80px 0;
-    background: var(--bg-alt);
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 60px;
-    align-items: center;
-  }
-  .about-visual {
-    aspect-ratio: 1;
-    background: var(--card);
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 4rem;
-    opacity: 0.2;
-  }
-  .about h2 {
-    font-size: 1.8rem;
-    margin-bottom: 16px;
-  }
-  .about p {
-    color: var(--ink-muted);
-    margin-bottom: 16px;
-    max-width: 520px;
-  }
-
-  /* Footer */
-  footer {
-    padding: 48px 0;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    color: var(--ink-muted);
-    font-size: 0.85rem;
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    .hero-grid, .about-grid { grid-template-columns: 1fr; }
-    .hero-visual { display: none; }
-    .about-visual { display: none; }
-    .nav-links { display: none; }
-    .hero { padding: 60px 0 40px; }
-    .hero h1 { font-size: 2rem; }
-    .tiers { grid-template-columns: 1fr; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-  <div class="container">
-    <span class="logo">Canine Clarity</span>
-    <div class="nav-links">
-      <a href="#principles">Philosophy</a>
-      <a href="#pricing">Support</a>
-      <a href="#about">About</a>
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Canine Clarity, home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M27 6.5c-5.5-3.6-13.4-2-16.6 3.8-3 5.4-.6 12.4 5.4 14 4.6 1.2 9-1.6 9.6-5.8.5-3.6-2.2-6.6-5.6-6.5-2.8.1-4.8 2.4-4.4 4.9.3 1.9 2 3 3.7 2.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>Canine Clarity</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#why">Why</a>
+    <a href="#philosophy">Philosophy</a>
+    <a href="#timing">Timing</a>
+    <a href="#membership">Membership</a>
+  </nav>
+  <a class="btn btn-small" href="#membership">Become a supporter</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="hero">
+  <div class="hero-intro">
+    <p class="eyebrow">Balanced dog training</p>
+    <p class="hero-sub">Balanced, science-backed methods that honor both the reward and the correction. No dogma. Just what works.</p>
+    <div class="cta-row">
+      <a class="btn" href="#membership">Become a supporter</a>
+      <a class="link-arrow" href="#philosophy">Read the philosophy</a>
     </div>
   </div>
-</nav>
-
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <h1>Real training for<br><em>real dogs.</em></h1>
-      <p class="hero-sub">Balanced, science-backed methods that honor both the reward and the correction. No dogma — just what works.</p>
-      <div class="cta-group">
-        <a href="#pricing" class="btn btn-primary">Become a supporter</a>
-        <a href="#principles" class="btn btn-secondary">Read the philosophy</a>
-      </div>
-    </div>
-    <div class="hero-visual"></div>
-  </div>
+  <p class="hero-hint" aria-hidden="true">The line is live. Pick it up.</p>
+  <h1 class="hero-title">
+    <span class="l1"><span class="w">Real</span> <span class="w" data-gap="a">training</span> <span class="w" data-gap="b">for</span></span>
+    <span class="l2"><em>real dogs.</em></span>
+  </h1>
 </section>
 
-<section class="principles" id="principles">
-  <div class="container">
-    <h2>The Philosophy</h2>
-    <p class="principles-intro">Four principles that guide every session, every correction, every reward.</p>
-    <div class="principles-grid">
-      <div class="principle-card">
-        <div class="principle-number">01</div>
-        <h3>Communication over compliance</h3>
-        <p>Dogs need to understand what you want, not just obey because they have to. Clear signals, consistent feedback.</p>
-      </div>
-      <div class="principle-card">
-        <div class="principle-number">02</div>
-        <h3>Both ends of the spectrum matter</h3>
-        <p>Rewards build behavior. Corrections refine it. Using only one is like driving with one headlight on.</p>
-      </div>
-      <div class="principle-card">
-        <div class="principle-number">03</div>
-        <h3>Timing is everything</h3>
-        <p>A reward or correction two seconds late means nothing. Precision beats intensity every time.</p>
-      </div>
-      <div class="principle-card">
-        <div class="principle-number">04</div>
-        <h3>The relationship is the reward</h3>
-        <p>A dog who trusts you will work harder than one who fears you. Every session strengthens or weakens that bond.</p>
-      </div>
+<section class="why" id="why">
+  <div class="stage" data-stage="tangle" aria-hidden="true"></div>
+  <div class="why-copy">
+    <p class="label"><span>01</span> Why this exists</p>
+    <p class="why-lead">Dog training is full of camps. Pure positive. Pure balanced. Every channel shouting about which one is <em>right.</em></p>
+    <div class="why-cols">
+      <p>This is the opposite: a working log of what actually holds up when you're in the field, with a dog, on a bad day.</p>
+      <p>Support keeps the gear, the classes and the content going, so the lessons keep coming.</p>
     </div>
   </div>
 </section>
 
-<section class="pricing" id="pricing">
-  <div class="container">
-    <h2>Help keep this going</h2>
-    <p class="pricing-intro">Monthly support funds training gear, class fees, and the content you're reading right now.</p>
-    <div class="tiers">
-      <div class="tier">
+<section class="phil" id="philosophy">
+  <header class="sec-head">
+    <p class="label"><span>02</span> The philosophy</p>
+    <h2>Four principles. Every session, every correction, every reward.</h2>
+  </header>
+  <ol class="principles">
+    <li class="principle">
+      <span class="num" aria-hidden="true">01</span>
+      <h3>Communication over compliance</h3>
+      <p>A dog needs to understand what you want, not just obey because it has to. Clear signals. Consistent feedback.</p>
+    </li>
+    <li class="principle">
+      <span class="num" aria-hidden="true">02</span>
+      <h3>Both ends of the spectrum matter</h3>
+      <p>Rewards build behavior. Corrections refine it. Using only one is like driving with one headlight on.</p>
+    </li>
+    <li class="stage stage-wave" data-stage="wave" aria-hidden="true"></li>
+    <li class="principle">
+      <span class="num" aria-hidden="true">03</span>
+      <h3>Timing is everything</h3>
+      <p>A reward or correction two seconds late means nothing. Precision beats intensity every time.</p>
+    </li>
+    <li class="principle">
+      <span class="num" aria-hidden="true">04</span>
+      <h3>The relationship is the reward</h3>
+      <p>A dog who trusts you will work harder than one who fears you. Every session strengthens that bond or weakens it.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="timing" id="timing">
+  <header class="sec-head">
+    <p class="label"><span>03</span> Principle three, in practice</p>
+    <h2>Mark the moment.</h2>
+    <p class="sec-sub">A pulse runs down the line. Mark it as it crosses the gate. Press space, tap the lane, or use the button.</p>
+  </header>
+  <div class="lane" id="lane" tabindex="0" role="group" aria-label="Timing trainer. Press space or enter to mark the moment the pulse crosses the gate.">
+    <div class="lane-rule" aria-hidden="true"></div>
+    <div class="gate" id="gate" aria-hidden="true"><i></i><span>the moment</span></div>
+    <div class="lane-marks" id="laneMarks" aria-hidden="true"></div>
+  </div>
+  <div class="scoreboard">
+    <div class="score">
+      <p class="score-num" id="scoreNum" aria-live="polite"><span class="ghost">000</span><small>ms</small></p>
+      <p class="score-verdict" id="scoreVerdict">Watch the line, not the clock.</p>
+    </div>
+    <dl class="score-stats">
+      <div><dt>Best</dt><dd id="scoreBest">&ndash;</dd></div>
+      <div><dt>Tries</dt><dd id="scoreTries">0</dd></div>
+    </dl>
+    <button class="btn btn-mark" id="markBtn" type="button">Mark</button>
+  </div>
+</section>
+
+<section class="mem" id="membership">
+  <header class="sec-head">
+    <p class="label"><span>04</span> Membership</p>
+    <h2>Help keep this going.</h2>
+    <p class="sec-sub">Monthly support funds training gear, class fees and the content you're reading right now.</p>
+  </header>
+  <div class="stage stage-loops" data-stage="loops" aria-hidden="true"></div>
+  <div class="tiers">
+    <article class="tier">
+      <header>
         <h3>Friend of the Pack</h3>
-        <div class="tier-price">$5</div>
-        <div class="tier-period">per month</div>
-        <ul class="tier-features">
-          <li>Name in the supporter list</li>
-          <li>Monthly training tips email</li>
-          <li>Vote on future topics</li>
-        </ul>
-        <a href="#" class="btn btn-secondary">Join</a>
-      </div>
-      <div class="tier featured">
-        <span class="tier-badge">Most popular</span>
+        <p class="price"><span class="cur">$</span>5<small>per month</small></p>
+      </header>
+      <ul>
+        <li>Name in the supporter list</li>
+        <li>Monthly training tips email</li>
+        <li>Vote on future topics</li>
+      </ul>
+      <button class="btn btn-ghost" type="button" data-join="Friend of the Pack" data-price="5">Join</button>
+    </article>
+    <article class="tier tier-featured">
+      <header>
+        <p class="tier-flag">Recommended</p>
         <h3>Training Partner</h3>
-        <div class="tier-price">$15</div>
-        <div class="tier-period">per month</div>
-        <ul class="tier-features">
-          <li>Everything in Friend</li>
-          <li>Full video library access</li>
-          <li>Early access to new courses</li>
-          <li>Behind-the-scenes updates</li>
-        </ul>
-        <a href="#" class="btn btn-primary">Join</a>
-      </div>
-      <div class="tier">
+        <p class="price"><span class="cur">$</span>15<small>per month</small></p>
+      </header>
+      <ul>
+        <li>Everything in Friend</li>
+        <li>Full video library access</li>
+        <li>Early access to new courses</li>
+        <li>Behind-the-scenes updates</li>
+      </ul>
+      <button class="btn btn-light" type="button" data-join="Training Partner" data-price="15">Join</button>
+    </article>
+    <article class="tier">
+      <header>
         <h3>Pack Leader</h3>
-        <div class="tier-price">$40</div>
-        <div class="tier-period">per month</div>
-        <ul class="tier-features">
-          <li>Everything in Partner</li>
-          <li>Monthly 1-on-1 video call</li>
-          <li>Custom training plan</li>
-          <li>Direct message support</li>
-        </ul>
-        <a href="#" class="btn btn-secondary">Join</a>
-      </div>
-    </div>
+        <p class="price"><span class="cur">$</span>40<small>per month</small></p>
+      </header>
+      <ul>
+        <li>Everything in Partner</li>
+        <li>Monthly 1-on-1 video call</li>
+        <li>Custom training plan</li>
+        <li>Direct message support</li>
+      </ul>
+      <button class="btn btn-ghost" type="button" data-join="Pack Leader" data-price="40">Join</button>
+    </article>
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="container about-grid">
-    <div class="about-visual">📷</div>
-    <div>
-      <h2>Why this exists</h2>
-      <p>Dog training is full of camps. Pure positive. Pure balanced. Every YouTube channel screaming about which one is "right."</p>
-      <p>This site is the opposite: a working log of what actually holds up when you're in the field, with a dog, on a bad day.</p>
-      <p>Support helps keep the gear, the classes, and the content going — so the lessons keep coming.</p>
-    </div>
-  </div>
-</section>
+</main>
 
-<footer>
-  <div class="container">
-    <p>Canine Clarity · Balanced training, real results · &copy; 2026</p>
+<footer class="closing" id="closing">
+  <p class="closing-title"><span class="c1">Keep the lessons</span> <span class="c2"><em>coming.</em></span></p>
+  <div class="closing-row">
+    <a class="btn btn-light" href="#membership">Become a supporter</a>
+    <div class="stage stage-handle" data-stage="handle" aria-hidden="true"></div>
+  </div>
+  <div class="foot">
+    <p>Canine Clarity</p>
+    <p>Balanced training, real results</p>
+    <nav aria-label="Footer">
+      <a href="#why">Why</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#timing">Timing</a>
+      <a href="#membership">Membership</a>
+    </nav>
+    <p>&copy; 2026</p>
   </div>
 </footer>
 
+<dialog class="join" id="joinDialog" aria-labelledby="joinTitle">
+  <form method="dialog">
+    <p class="label">Membership</p>
+    <h2 id="joinTitle">Sign-ups aren't open yet.</h2>
+    <p id="joinBody">This tier isn't taking payments yet. Check back soon.</p>
+    <button class="btn" value="close">Got it</button>
+  </form>
+</dialog>
+
+<script type="module" src="assets/app.min.js"></script>
 </body>
 </html>
